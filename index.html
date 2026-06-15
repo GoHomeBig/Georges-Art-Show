@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>George's Art Show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fffdf6; --ink: #2b2440; --grape: #6b4fb8; --grape-deep: #4a3488;
+    --sun: #ffc83d; --sky: #4cc4e0; --leaf: #7ac74c; --flame: #ff7a3d; --rose: #ff5d8f;
+    --shadow: rgba(74, 52, 136, 0.18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: 'Nunito', system-ui, sans-serif; color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(255, 93, 143, 0.10) 0 12px, transparent 13px),
+      radial-gradient(circle at 86% 12%, rgba(76, 196, 224, 0.12) 0 14px, transparent 15px),
+      radial-gradient(circle at 78% 82%, rgba(122, 199, 76, 0.12) 0 16px, transparent 17px),
+      radial-gradient(circle at 22% 88%, rgba(255, 200, 61, 0.14) 0 12px, transparent 13px);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header.hero { text-align: center; padding: 54px 20px 30px; position: relative; }
+  .eyebrow { font-family: 'Baloo 2', cursive; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--grape); font-size: 0.82rem; margin: 0 0 10px; }
+  h1 { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: clamp(2.6rem, 9vw, 5rem);
+    line-height: 0.95; margin: 0; color: var(--grape-deep); text-shadow: 3px 3px 0 #fff, 5px 5px 0 var(--sun); }
+  h1 .rainbow { background: linear-gradient(90deg, var(--flame), var(--sun), var(--leaf), var(--sky), var(--grape), var(--rose));
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+  .subtitle { font-size: clamp(1rem, 3.4vw, 1.3rem); font-weight: 700; margin: 18px auto 0; max-width: 30ch; color: var(--ink); }
+  .subtitle .heart { color: var(--rose); }
+  .goal { background: #fff; border: 3px solid var(--grape); border-radius: 22px; padding: 20px 22px 22px;
+    margin: 30px auto 0; max-width: 540px; box-shadow: 0 8px 0 var(--shadow); }
+  .goal h2 { font-family: 'Baloo 2', cursive; font-size: 1.1rem; margin: 0 0 4px; color: var(--grape-deep);
+    display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .goal p.goal-sub { margin: 0 0 14px; font-size: 0.9rem; font-weight: 600; color: #6c6486; text-align: center; }
+  .meter { height: 26px; background: #efeaff; border-radius: 99px; overflow: hidden; border: 2px solid var(--grape); position: relative; }
+  .meter-fill { height: 100%; width: 0%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--sun), var(--flame), var(--rose));
+    transition: width 0.7s cubic-bezier(.34,1.4,.5,1); }
+  .goal-nums { display: flex; justify-content: space-between; margin-top: 10px; font-weight: 800; font-family: 'Baloo 2', cursive; }
+  .goal-nums .raised { color: var(--flame); }
+  .goal-nums .target { color: var(--grape); }
+  .how { margin: 34px auto 10px; max-width: 640px; text-align: center; font-weight: 600; font-size: 0.98rem; color: #534c6e; }
+  .how b { color: var(--grape-deep); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; padding: 30px 0 20px; }
+  .card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 0 var(--shadow);
+    border: 2px solid #efeaff; display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+  .card:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 12px 0 var(--shadow); }
+  .frame { position: relative; background: #f6f2ff; aspect-ratio: 3 / 4; overflow: hidden; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tag { position: absolute; top: 12px; left: 12px; background: var(--grape); color: #fff;
+    font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 0.78rem; padding: 4px 10px;
+    border-radius: 99px; z-index: 2; box-shadow: 0 2px 0 var(--grape-deep); }
+  .card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .piece-name { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.3rem; margin: 0; color: var(--grape-deep); }
+  .piece-meta { margin: 0; font-size: 0.82rem; font-weight: 600; color: #9b94b5; }
+  .card-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; }
+  .price { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.5rem; color: var(--leaf); }
+  .buy { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1rem; color: #fff; background: var(--flame);
+    border: none; border-radius: 99px; padding: 9px 20px; cursor: pointer; box-shadow: 0 4px 0 #d85f28;
+    transition: transform 0.1s ease, box-shadow 0.1s ease; }
+  .buy:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #d85f28; }
+  .buy:active { transform: translateY(3px); box-shadow: 0 1px 0 #d85f28; }
+  .buy.done { background: var(--leaf); box-shadow: 0 4px 0 #5aa033; }
+  .claimed-msg { margin: 8px 0 0; font-weight: 700; color: var(--leaf); font-family: 'Baloo 2', cursive; }
+  footer { text-align: center; padding: 30px 20px 60px; font-weight: 600; color: #7a739a; font-size: 0.9rem; }
+  footer .big { font-family: 'Baloo 2', cursive; font-size: 1.2rem; color: var(--grape-deep); display: block; margin-bottom: 6px; }
+  .modal-back { position: fixed; inset: 0; background: rgba(43, 36, 64, 0.55); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .modal-back.open { display: flex; }
+  .modal { background: #fff; border-radius: 24px; max-width: 380px; width: 100%; padding: 26px 24px 24px;
+    text-align: center; box-shadow: 0 14px 0 rgba(0,0,0,0.2); border: 3px solid var(--grape); }
+  .modal h3 { font-family: 'Baloo 2', cursive; margin: 0 0 4px; font-size: 1.5rem; color: var(--grape-deep); }
+  .modal p { font-weight: 600; color: #534c6e; margin: 6px 0 18px; line-height: 1.4; }
+  .modal .pay { display: block; font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.15rem;
+    color: #fff; background: #008CFF; border-radius: 99px; padding: 13px; text-decoration: none;
+    box-shadow: 0 5px 0 #0066cc; margin-bottom: 12px; }
+  .modal .close { background: none; border: none; font-weight: 700; color: #9b94b5; cursor: pointer; font-size: 0.92rem; padding: 4px; }
+  .modal small { display:block; color:#9b94b5; font-weight:600; margin-top:4px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Welcome to</p>
+      <h1>George's<br><span class="rainbow">Art Show</span></h1>
+      <p class="subtitle">Real paintings by a real 6-year-old artist. Made with <span class="heart">&hearts;</span> just for family.</p>
+      <div class="goal">
+        <h2>⭐ The Big Goal ⭐</h2>
+        <p class="goal-sub">George is saving up for the Pokémon Sword Expansion Pass ($39)</p>
+        <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+        <div class="goal-nums">
+          <span class="raised" id="raisedNum">$0 raised</span>
+          <span class="target">Goal: $40</span>
+        </div>
+      </div>
+      <p class="how">Every painting is <b>$5</b> and <b>one of a kind</b>. Tap <b>Buy it</b> on the one you want, send $5 on Venmo, and it's yours. Tell George which one so he can hand-deliver it!</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="gallery">
+
+      <article class="card" data-piece="1">
+        <div class="frame">
+          <span class="tag">No. 01</span>
+          <img src="art/01-the-clouds.jpg" alt="The Clouds, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">The Clouds</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="The Clouds">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-1" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="2">
+        <div class="frame">
+          <span class="tag">No. 02</span>
+          <img src="art/02-blastoise.jpg" alt="Blastoise, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Blastoise</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Blastoise">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-2" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="3">
+        <div class="frame">
+          <span class="tag">No. 03</span>
+          <img src="art/03-squirtle.jpg" alt="Squirtle, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Squirtle</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Squirtle">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-3" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="4">
+        <div class="frame">
+          <span class="tag">No. 04</span>
+          <img src="art/04-sword-and-shield.jpg" alt="Sword and Shield, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Sword and Shield</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Sword and Shield">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-4" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="5">
+        <div class="frame">
+          <span class="tag">No. 05</span>
+          <img src="art/05-charmander.jpg" alt="Charmander, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Charmander</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Charmander">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-5" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="6">
+        <div class="frame">
+          <span class="tag">No. 06</span>
+          <img src="art/06-poppin-off.jpg" alt="Poppin' Off, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Poppin' Off</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Poppin' Off">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-6" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="7">
+        <div class="frame">
+          <span class="tag">No. 07</span>
+          <img src="art/07-trendna.jpg" alt="Trendna, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Trendna</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Trendna">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-7" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="8">
+        <div class="frame">
+          <span class="tag">No. 08</span>
+          <img src="art/08-bulbasaur.jpg" alt="Bulbasaur, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Bulbasaur</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Bulbasaur">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-8" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="9">
+        <div class="frame">
+          <span class="tag">No. 09</span>
+          <img src="art/09-vidasaur.jpg" alt="Vidasaur, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Vidasaur</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Vidasaur">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-9" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+
+      <article class="card" data-piece="10">
+        <div class="frame">
+          <span class="tag">No. 10</span>
+          <img src="art/10-pikachu.jpg" alt="Pikachu, painting by George" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="piece-name">Pikachu</h3>
+          <p class="piece-meta">Original. 1 of 1.</p>
+          <div class="card-foot">
+            <span class="price">$5</span>
+            <button class="buy" data-name="Pikachu">Buy it</button>
+          </div>
+          <p class="claimed-msg" id="claim-10" hidden>Claimed! Thanks ⭐</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <span class="big">Thank you for supporting the artist! 🎨</span>
+    Paintings by George · 10 originals · $5 each · Go George go!
+  </footer>
+  <div class="modal-back" id="modalBack">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Nice pick!</h3>
+      <p id="modalText">You're buying a painting for $5.</p>
+      <a class="pay" id="venmoLink" href="#" target="_blank" rel="noopener">Pay $5 on Venmo</a>
+      <small>Opens Venmo: @Joe-and-Haley</small>
+      <br>
+      <button class="close" id="closeModal">Maybe later</button>
+    </div>
+  </div>
+<script>
+  var GOAL = 40, PRICE = 5, VENMO_USER = "Joe-and-Haley";
+  var raised = 0, claimed = {};
+  var meterFill = document.getElementById('meterFill');
+  var raisedNum = document.getElementById('raisedNum');
+  var modalBack = document.getElementById('modalBack');
+  var modalText = document.getElementById('modalText');
+  var modalTitle = document.getElementById('modalTitle');
+  var venmoLink = document.getElementById('venmoLink');
+  var closeModal = document.getElementById('closeModal');
+  var activeBtn = null;
+  function updateMeter() {
+    var pct = Math.min(100, (raised / GOAL) * 100);
+    meterFill.style.width = pct + '%';
+    raisedNum.textContent = '$' + raised + ' raised';
+  }
+  updateMeter();
+  function openModal(name, btn) {
+    activeBtn = btn;
+    modalTitle.textContent = '\u201C' + name + '\u201D';
+    modalText.textContent = "It's $5 and it's one of a kind. Send $5 on Venmo, then tell George it's yours!";
+    var note = encodeURIComponent("George art: " + name);
+    venmoLink.href = "https://venmo.com/u/" + VENMO_USER + "?txn=pay&amount=" + PRICE + "&note=" + note;
+    modalBack.classList.add('open');
+  }
+  function closeIt() { modalBack.classList.remove('open'); activeBtn = null; }
+  venmoLink.addEventListener('click', function() {
+    if (activeBtn) {
+      var card = activeBtn.closest('.card');
+      var num = card.getAttribute('data-piece');
+      if (!claimed[num]) {
+        claimed[num] = true; raised += PRICE; updateMeter();
+        activeBtn.textContent = 'Yours! ✓'; activeBtn.classList.add('done'); activeBtn.disabled = true;
+        var msg = document.getElementById('claim-' + num);
+        if (msg) msg.hidden = false;
+      }
+    }
+    setTimeout(closeIt, 300);
+  });
+  document.querySelectorAll('.buy').forEach(function(btn) {
+    btn.addEventListener('click', function() { openModal(btn.getAttribute('data-name'), btn); });
+  });
+  closeModal.addEventListener('click', closeIt);
+  modalBack.addEventListener('click', function(e) { if (e.target === modalBack) closeIt(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeIt(); });
+</script>
+</body>
+</html>
